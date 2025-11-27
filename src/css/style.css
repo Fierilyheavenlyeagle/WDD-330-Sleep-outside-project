@@ -65,8 +65,24 @@ header {
   color: inherit;
   text-decoration: none;
 }
+.counter
+{
+  position: absolute;
+  right: 5px;
+  color: #ddd;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
 
-/* Square logo variant */
+.circle-sectior
+{
+  width: 21px;
+  position: absolute;
+  top: -15px;
+  left: 28px;
+}
+
+
+
 .logo--square {
   width: 110px;
   height: 80px;
@@ -109,6 +125,7 @@ p {
 .highlight {
   color: var(--tertiary-color);
 }
+
 
 /* ------------------------------
    BUTTONS
@@ -157,7 +174,7 @@ button:hover {
 }
 
 .cart svg {
-  width: 25px;
+  width: 47px;
   transition: 0.25s;
 }
 
@@ -245,6 +262,39 @@ button:hover {
   grid-row: span 2;
 }
 
+.list-footer{
+  display: flex;
+}
+
+.list-footer a {
+  display: inline-block;
+  background: #6366f1;       
+  color: #fff;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  transition: all 0.25s ease;
+  margin-left: auto;
+}
+
+.list-footer a:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.list-footer a:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.10);
+}
+
+#quantity{
+  align-content: center;
+}
+
 /* ------------------------------
    FOOTER
 ------------------------------ */
@@ -282,6 +332,76 @@ footer {
   user-select: none;
   font-weight: 400;
 }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .check-icon {
+      font-size: 70px;
+      color: #27ae60;
+      text-align: center;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .order-number {
+      text-align: center;
+      font-weight: bold;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .section {
+      margin-top: 20px;
+      border-top: 1px solid #ddd;
+      padding-top: 15px;
+    }
+
+    .section-title {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+    }
+
+    .total-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+
+    .total-box .row span:last-child {
+      font-weight: bold;
+    }
+
+    .server-image {
+      width: 227px;
+      height: 227px;
+    }
+
 
 
 
@@ -297,4 +417,157 @@ footer {
     font-size: inherit;
     grid-template-columns: 150px auto 100px;
   }
+}
+
+/* ------------------------------
+   GENERAL LAYOUT
+------------------------------ */
+main {
+  gap: 2rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------
+   FORM STYLES
+------------------------------ */
+.form {
+  flex: 1 1 350px;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form h2 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.checkout-section h3 {
+  margin-top: 1.5rem;
+  font-size: 1.3rem;
+  color: #444;
+}
+
+.form label {
+  display: block;
+  margin: 0.8rem 0 0.2rem;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+.form input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+.form button {
+  margin-top: 2rem;
+  width: 100%;
+  padding: 0.9rem;
+  background: #6366f1;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.form button:hover {
+  background: #4f46e5;
+}
+
+/* ------------------------------
+   ASIDE STYLES
+------------------------------ */
+aside {
+  flex: 0 0 260px;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+
+aside h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+aside .subtotalRow,
+aside .taxRow,
+aside .shippingRow,
+aside .totalRow {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.6rem 0;
+  font-size: 1rem;
+}
+
+.totalRow {
+  padding-top: 0.7rem;
+  border-top: 1px solid #e5e7eb;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* ------------------------------
+   RESPONSIVE
+------------------------------ */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+  }
+}
+
+
+/* ------------------------------
+   FORM INPUT VALIDATION
+------------------------------ */
+
+
+.campo {
+  position: relative;
+}
+
+.campo input {
+  width: 100%;
+  padding-right: 12px;
+}
+
+
+.campo .franja {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;     
+  height: 100%;
+  background: transparent;
+  border-radius: 0 4px 4px 0;
+}
+
+
+.campo input:invalid + .franja {
+  background: #e63946;
+}
+
+
+.campo input:valid + .franja {
+  background: #2a9d8f;
 }

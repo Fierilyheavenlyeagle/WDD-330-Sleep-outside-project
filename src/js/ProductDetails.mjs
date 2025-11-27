@@ -9,7 +9,6 @@ export class ProductDetails {
 
   async init() {
     this.product = await this.dataSource.findProductById(this.productId);
-    console.log("✔ Product loaded:", this.product);
 
     this.renderProductDetails();
 
@@ -21,7 +20,6 @@ export class ProductDetails {
   addProductToCart() {
     let cart = getLocalStorage("so-cart");
 
-    // Ensure we always end up with a proper array
     if (Array.isArray(cart)) {
       // OK
     } else if (cart && typeof cart === "object") {
@@ -36,7 +34,6 @@ export class ProductDetails {
 
   renderProductDetails() {
     const product = this.product;
-    console.log(product);
 
     document.querySelector("h2").textContent = product.Brand.Name;
     document.querySelector("h3").textContent = product.NameWithoutBrand;
@@ -56,7 +53,7 @@ export class ProductDetails {
       return txt.value;
     };
 
-    document.getElementById("productDescription").textContent = decodeHTML(
+    document.getElementById("productDescription").innerHTML = decodeHTML(
       product.DescriptionHtmlSimple,
     );
 
@@ -72,15 +69,15 @@ export class RenderDetails {
   async init() {
     this.renderProductDetails();
 
-    document
-      .getElementById("addToCart")
-      .addEventListener("click", this.addProductToCart.bind(this));
+    document.getElementById("addToCart").addEventListener("click", () => {
+      this.addProductToCart();
+      window.location.reload();
+    });
   }
 
   addProductToCart() {
     let cart = getLocalStorage("so-cart");
 
-    // Ensure we always end up with a proper array
     if (Array.isArray(cart)) {
       // OK
     } else if (cart && typeof cart === "object") {
@@ -95,8 +92,6 @@ export class RenderDetails {
 
   renderProductDetails() {
     const product = this.product;
-    console.log(product);
-
     document.querySelector("h2").textContent = product.Brand.Name;
     document.querySelector("h3").textContent = product.NameWithoutBrand;
 
@@ -115,7 +110,7 @@ export class RenderDetails {
       return txt.value;
     };
 
-    document.getElementById("productDescription").textContent = decodeHTML(
+    document.getElementById("productDescription").innerHTML = decodeHTML(
       product.DescriptionHtmlSimple,
     );
 

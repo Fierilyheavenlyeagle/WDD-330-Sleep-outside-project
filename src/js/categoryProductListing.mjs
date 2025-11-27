@@ -26,8 +26,6 @@ export default class categoryProductsDetail {
   async init() {
     this.products = await this.dataSource.getData(this.category);
 
-    console.log(this.products);
-
     this.renderListByCategory(this.products);
   }
 

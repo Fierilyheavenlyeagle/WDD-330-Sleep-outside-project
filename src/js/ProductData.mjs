@@ -11,7 +11,7 @@ function convertToJson(res) {
 export default class ProductData {
   constructor(category) {
     this.category = category;
-    this.path = `/json/${this.category}.json`; // ✅ Public folder root
+    this.path = `/json/${this.category}.json`;  
   }
 
   async getData() {
