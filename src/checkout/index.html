@@ -18,15 +18,94 @@
     </header>
 
     <main class="divider">
- 
 
-
-      <section class="products">
-        <h2>Review & Place your Order</h2>
-      </section>
-
+      <form class="form">
+        <h2>Checkout</h2>
+        <section class ="checkout-section">
+          <h3>User Information</h3>
+          <label>
+            First Name
+          </label>
+          <div class="campo"><input type="text" name="fname" required>
+          <span class="franja"></span></div>
+          <label>
+            Second Name
+          </label>
+            <div class="campo"><input type="text" name="lname" required>
+            <span class="franja"></span></div>
+          <label>
+            Address
+          </label>
+            <div class="campo"><input type="text" name="street" required>
+            <span class="franja"></span></div>
+          <label>
+            City 
+          </label>
+            <div class="campo"><input type="text" name="city" required>
+            <span class="franja"></span></div>
+          <label>
+            State 
+          </label>
+          <div class="campo"><input type="text" name="state" required>
+          <span class="franja"></span></div>
+          <label>
+            Zip_code
+          </label>
+          <div class="campo"><input type="text" name="zip" minlength="5" required title= "El ZIP Code debe tener al menos 5 digitos">
+          <span class="franja"></span></div>
+          <h3>Payment</h3>
+          <label>
+            Credit Card Number
+          </label>
+          <div class="campo"><input type="text" name="cardNumber" minlength="16" required>
+          <span class="franja"></span></div>
+          <label>
+            Expiration Date
+          </label>
+          <div class="campo"><input type="text" name="expiration" placeholder="08/25" pattern="^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])$" required>
+          <span class="franja"></span></div>
+          <label>
+            Security Code
+          </label>
+          <div class="campo"><input type="text" name="code" minlength="4" required>
+          <span class="franja"></span></div>
+        </section>
+        <button type="submit"> SEND </button>
+      </form>
+         <aside>
+      <header>
+      <h2>In your Bag</h2>
+      </header>
+      <div class="subtotalRow">
+        <div class="subtotalString">
+          Subtotal:
+        </div>
+        <div class="subtotal">
+        </div>
+      </div>
+      <div class="taxRow">
+        <div class="taxRowString">
+          Tax:
+        </div>
+        <div class="tax">
+        </div>
+      </div>
+      <div class="shippingRow">
+        <div class="shippingRowString">
+          Shipping:
+        </div>
+        <div class="shipping">
+        </div>
+      </div>
+      <div class="totalRow">
+        <div class="totalRowString">
+          Total:
+        </div>
+        <div class="total">     
+        </div>
+      </div>
+    </aside>
     </main>
-
     <footer id="main-footer">
     </footer>
   </body>

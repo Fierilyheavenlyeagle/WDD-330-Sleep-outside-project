@@ -14,7 +14,7 @@ const dataSource = await new ProductData(category);
 
 const categoryListElement = document.querySelector(".category-product-list");
 
-const productsArray = await dataSource.getData(category) 
+const productsArray = await dataSource.getData(category);
 
 const products = new categoryProductsDetail(
   dataSource,

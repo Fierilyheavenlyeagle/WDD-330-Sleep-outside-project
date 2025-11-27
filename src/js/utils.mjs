@@ -1,21 +1,18 @@
-import ProductData from "./ProductData.mjs";
-
-// Wrapper for querySelector...returns matching element
 export function qs(selector, parent = document) {
   return parent.querySelector(selector);
 }
 
-// Retrieve data from localStorage
+
 export function getLocalStorage(key) {
   return JSON.parse(localStorage.getItem(key));
 }
 
-// Save data to localStorage
+
 export function setLocalStorage(key, data) {
   localStorage.setItem(key, JSON.stringify(data));
 }
 
-// Set listeners for both touchend and click
+
 export function setClick(selector, callback) {
   const element = qs(selector);
 
@@ -27,14 +24,14 @@ export function setClick(selector, callback) {
   element.addEventListener("click", callback);
 }
 
-// Get URL query parameter ?product=xxxx
+
 export function getParam() {
   const queryString = window.location.search;
   const urlParams = new URLSearchParams(queryString);
   return urlParams.get("product");
 }
 
-// Render list of items using a template function
+
 export function renderListWithTemplate(
   template,
   parentElement,
@@ -58,17 +55,11 @@ export function renderWithTemplate(template, parentElement, data, callback) {
   }
 }
 
-async function loadTemplate(path) {
-  const res = await fetch(path);
-  const template = await res.text();
-  return template;
-}
-
 export async function loadHeaderFooter() {
   const header = document.querySelector("#main-header");
   const footer = document.querySelector("#main-footer");
 
-  // ✅ Acceso directo a /public/partials
+  
   const headerHTML = await fetch("../partials/header.html").then((res) =>
     res.text(),
   );
@@ -76,10 +67,11 @@ export async function loadHeaderFooter() {
     res.text(),
   );
 
-  console.log(headerHTML);
 
   header.innerHTML = headerHTML;
   footer.innerHTML = footerHTML;
+
+  dynamicCartIcon();
 }
 
 export function getCategory() {
@@ -120,4 +112,14 @@ export async function createBreadcrumbInCart() {
   const breadcrumb = document.querySelector("#breadcrumb");
 
   breadcrumb.innerHTML = `<a href ="">Cart</a>`;
+}
+
+export async function dynamicCartIcon() {
+  const counter = document.querySelector(".counter");
+
+  const items = getLocalStorage("so-cart");
+
+  const itemsLength = items.length;
+
+  counter.textContent = itemsLength;
 }
